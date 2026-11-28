@@ -50,6 +50,29 @@ jobs :
 		    
 		  - name : Real Testing
 		    run : mvn test
+		    
+	Security-Scan:
+	    runs-on: ubuntu-latest
+	    needs: Testing
+	
+	    steps:
+	      - name: Checkout source code
+	        uses: actions/checkout@v4
+	
+	      - name: Run Trivy vulnerability scan
+	        uses: aquasecurity/trivy-action@master
+	        with:
+	          scan-type: fs     (Scans the files or source code)
+	          scan-ref: .       (Scans the entire repo)
+	          format: json
+	          output: trivy-results.json
+	
+	      - name: Upload Trivy report       (Stores the artifact)
+	        uses: actions/upload-artifact@v4
+	        with:
+	          name: trivy-report
+	          path: trivy-results.json
+	          retention-days: 30
 	
 
 ```

@@ -16,9 +16,11 @@
 
 9. [[CI-CD]]
 
-10. [[Projects]]
+10. [[Terraform]]
 
-11. [[Cloud Practioner Training]]
+11. [[Projects]]
+
+12. [[Cloud Practioner Training]]
 
 
 

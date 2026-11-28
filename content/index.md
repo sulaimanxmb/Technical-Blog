@@ -7,6 +7,8 @@ This is inspired by [Building a Second Brain Podcast](https://www.buildingasecon
 
 3. [[Research Paper]]
 
+4. [[Custom Arch Linux Distro]]
+
 ## Side-quest :
 
 1. [[Smart Parking System]]
