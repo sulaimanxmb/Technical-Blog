@@ -195,8 +195,12 @@ export function installNativeDeps(
 
   if (merged.size === 0) return
 
+  const nodeModulesDir = path.join(process.cwd(), "node_modules")
   const installArgs: string[] = []
   for (const [pkg, pluginRanges] of merged) {
+    if (fs.existsSync(path.join(nodeModulesDir, pkg, "package.json"))) {
+      continue
+    }
     const ranges = [...pluginRanges.values()]
     const uniqueRanges = [...new Set(ranges)]
 
@@ -489,7 +493,17 @@ export async function installPlugin(
         }
         return { pluginDir, nativeDeps: collectNativeDeps(pluginDir) }
       } catch {
-        // If git operations fail, re-clone
+        // Bundled plugins committed to the repo have no .git directory;
+        // treat them as installed when both package.json and built dist/ exist.
+        if (
+          fs.existsSync(path.join(pluginDir, "package.json")) &&
+          fs.existsSync(path.join(pluginDir, "dist"))
+        ) {
+          if (options.verbose) {
+            console.log(styleText("cyan", `→`), `Plugin ${spec.name} already installed`)
+          }
+          return { pluginDir, nativeDeps: collectNativeDeps(pluginDir) }
+        }
       }
     }
   }

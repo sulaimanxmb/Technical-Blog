@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+.git
+**/.git
+public
+.quartz-cache
+quartz/.quartz-cache
+.obsidian
+private
+prof
+tsconfig.tsbuildinfo

@@ -1,0 +1,12 @@
+services:
+  quartz:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-8081}:8080"
+      - "3001:3001"
+    volumes:
+      - ./content:/app/content
+      - ./quartz.config.yaml:/app/quartz.config.yaml:ro
+    restart: unless-stopped
